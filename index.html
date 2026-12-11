@@ -304,11 +304,22 @@
           <div id="dn-tint" class="day-night-tint"></div>
           <div class="day-night-controls">
             <div class="day-night-slider-row">
-              <i data-lucide="sun" width="20" height="20" class="text-gold"></i>
+              <i data-lucide="sun" width="20" height="20" class="text-gold" aria-hidden="true"></i>
               <input id="dn-slider" type="range" min="0" max="100" value="15" aria-label="Day to night lighting slider">
-              <i data-lucide="moon" width="20" height="20" class="text-gold"></i>
+              <div id="dn-mobile-slider" class="dn-mobile-slider" role="slider" tabindex="0" aria-label="Day to night lighting slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" aria-valuetext="Bright Morning Atmosphere">
+                <div id="dn-mobile-track" class="dn-mobile-track">
+                  <div id="dn-mobile-fill" class="dn-mobile-fill"></div>
+                  <div id="dn-mobile-thumb" class="dn-mobile-thumb"></div>
+                </div>
+              </div>
+              <i data-lucide="moon" width="20" height="20" class="text-gold" aria-hidden="true"></i>
             </div>
             <div id="dn-label" style="font-weight:600; color:var(--gold-light);">Bright Morning Atmosphere</div>
+            <div class="dn-preset-btns" role="group" aria-label="Atmosphere presets">
+              <button type="button" class="dn-preset-btn is-active" data-dn-value="15" data-dn-mode="morning">Morning</button>
+              <button type="button" class="dn-preset-btn" data-dn-value="50" data-dn-mode="evening">Evening</button>
+              <button type="button" class="dn-preset-btn" data-dn-value="85" data-dn-mode="night">Night</button>
+            </div>
           </div>
         </div>
       </div>
@@ -569,35 +580,135 @@
       }
     });
 
-    // Day-to-Night Slider (switches between Morning, Afternoon, Evening, Night atmospheres)
+    // Day-to-Night Slider (Desktop native range + Mobile custom touch slider & presets)
     const dnSlider = document.getElementById("dn-slider");
+    const dnMobileSlider = document.getElementById("dn-mobile-slider");
+    const dnMobileTrack = document.getElementById("dn-mobile-track");
+    const dnMobileFill = document.getElementById("dn-mobile-fill");
+    const dnMobileThumb = document.getElementById("dn-mobile-thumb");
+    const dnPresetBtns = document.querySelectorAll(".dn-preset-btn");
     const dnImg = document.getElementById("dn-img");
     const dnTint = document.getElementById("dn-tint");
     const dnLabel = document.getElementById("dn-label");
+
     if (dnSlider && dnImg && dnLabel) {
-      const updateDayNight = () => {
-        const v = Number(dnSlider.value);
-        if (v <= 25) {
+      let currentValue = Number(dnSlider.value) || 15;
+
+      const setLightingValue = (rawVal) => {
+        const v = Math.max(0, Math.min(100, Math.round(Number(rawVal))));
+        currentValue = v;
+
+        if (Number(dnSlider.value) !== v) {
+          dnSlider.value = String(v);
+        }
+        if (dnMobileFill) dnMobileFill.style.width = `${v}%`;
+        if (dnMobileThumb) dnMobileThumb.style.left = `${v}%`;
+
+        let mode = "morning";
+        let labelText = "Bright Morning Atmosphere";
+        if (v < 35) {
+          mode = "morning";
+          labelText = "Bright Morning Atmosphere";
           if (!dnImg.src.includes("room-morning.jpg")) dnImg.src = "assets/images/rooms/room-morning.jpg";
           if (dnTint) dnTint.style.backgroundColor = "transparent";
-          dnLabel.textContent = "Bright Morning Atmosphere";
-        } else if (v <= 50) {
-          if (!dnImg.src.includes("room-morning.jpg")) dnImg.src = "assets/images/rooms/room-morning.jpg";
-          if (dnTint) dnTint.style.backgroundColor = "rgba(196, 154, 118, 0.16)";
-          dnLabel.textContent = "Warm Afternoon Atmosphere";
-        } else if (v <= 75) {
+        } else if (v < 70) {
+          mode = "evening";
+          labelText = "Warm Evening Atmosphere";
           if (!dnImg.src.includes("room-evening.jpg")) dnImg.src = "assets/images/rooms/room-evening.jpg";
           if (dnTint) dnTint.style.backgroundColor = "rgba(196, 154, 118, 0.12)";
-          dnLabel.textContent = "Cozy Evening Atmosphere";
         } else {
+          mode = "night";
+          labelText = "Cozy Nighttime Atmosphere";
           if (!dnImg.src.includes("room-night.jpg")) dnImg.src = "assets/images/rooms/room-night.jpg";
-          if (dnTint) dnTint.style.backgroundColor = "rgba(21, 30, 43, 0.22)";
-          dnLabel.textContent = "Peaceful Night Atmosphere";
+          if (dnTint) dnTint.style.backgroundColor = "rgba(21, 30, 43, 0.18)";
         }
+
+        dnLabel.textContent = labelText;
+        if (dnMobileSlider) {
+          dnMobileSlider.setAttribute("aria-valuenow", String(v));
+          dnMobileSlider.setAttribute("aria-valuetext", labelText);
+        }
+        dnPresetBtns.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.dnMode === mode);
+        });
       };
-      dnSlider.addEventListener("input", updateDayNight);
-      dnSlider.addEventListener("change", updateDayNight);
-      updateDayNight();
+
+      // Desktop native range input
+      dnSlider.addEventListener("input", () => setLightingValue(dnSlider.value));
+      dnSlider.addEventListener("change", () => setLightingValue(dnSlider.value));
+
+      // Mobile custom touch/pointer slider
+      if (dnMobileSlider && dnMobileTrack) {
+        let isDragging = false;
+        let activePointerId = null;
+
+        const updateFromClientX = (clientX) => {
+          const rect = dnMobileTrack.getBoundingClientRect();
+          if (!rect.width) return;
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setLightingValue(pct);
+        };
+
+        // Prevent GSAP ScrollTrigger.normalizeScroll(true) from hijacking touch on the slider
+        dnMobileSlider.addEventListener("touchstart", (e) => {
+          e.stopPropagation();
+        }, { passive: true });
+        dnMobileSlider.addEventListener("touchmove", (e) => {
+          e.stopPropagation();
+        }, { passive: true });
+
+        dnMobileSlider.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          isDragging = true;
+          activePointerId = e.pointerId;
+          if (dnMobileSlider.setPointerCapture) {
+            try { dnMobileSlider.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          updateFromClientX(e.clientX);
+        });
+
+        dnMobileSlider.addEventListener("pointermove", (e) => {
+          if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+          e.stopPropagation();
+          updateFromClientX(e.clientX);
+        });
+
+        const stopDrag = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (activePointerId !== null && dnMobileSlider.hasPointerCapture && dnMobileSlider.hasPointerCapture(activePointerId)) {
+            try { dnMobileSlider.releasePointerCapture(activePointerId); } catch (_) {}
+          }
+          activePointerId = null;
+        };
+
+        dnMobileSlider.addEventListener("pointerup", stopDrag);
+        dnMobileSlider.addEventListener("pointercancel", stopDrag);
+
+        dnMobileSlider.addEventListener("keydown", (e) => {
+          let next = currentValue;
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") next += 5;
+          else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next -= 5;
+          else if (e.key === "PageUp") next += 15;
+          else if (e.key === "PageDown") next -= 15;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = 100;
+          else return;
+          e.preventDefault();
+          setLightingValue(next);
+        });
+      }
+
+      // Mobile fallback atmosphere buttons
+      dnPresetBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setLightingValue(btn.dataset.dnValue);
+        });
+      });
+
+      setLightingValue(currentValue);
     }
 
     // Room Tour Hotspots

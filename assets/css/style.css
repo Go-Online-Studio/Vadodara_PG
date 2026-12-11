@@ -852,10 +852,11 @@ header .brand-logo svg path[stroke="#F7F4ED"],
 } 
 
 
-/* Day-to-Night Slider Mobile & Touch Enhancements */
+/* Day-to-Night Slider (Desktop Range + Custom Mobile Touch Slider) */
 .day-night-tint {
+  z-index: 1;
   pointer-events: none;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .day-night-controls {
@@ -870,65 +871,79 @@ header .brand-logo svg path[stroke="#F7F4ED"],
 }
 
 #dn-slider {
-  -webkit-appearance: none;
-  appearance: none;
   width: 220px;
-  height: 44px;
-  background: transparent;
+  accent-color: var(--gold, #c49a76);
   cursor: pointer;
-  touch-action: pan-y;
-  margin: 0;
 }
 
 #dn-slider:focus-visible {
   outline: 2px solid var(--gold, #c49a76);
   outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.dn-mobile-slider {
+  display: none;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dn-mobile-slider:focus-visible {
+  outline: 2px solid var(--gold, #c49a76);
+  outline-offset: 4px;
   border-radius: 8px;
 }
 
-#dn-slider::-webkit-slider-runnable-track {
-  height: 6px;
+.dn-mobile-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(247, 244, 237, 0.28);
+  background: rgba(247, 244, 237, 0.22);
 }
 
-#dn-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
+.dn-mobile-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 15%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold, #c49a76), var(--gold-light, #d8b899));
+}
+
+.dn-mobile-thumb {
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--gold, #c49a76);
-  border: 2px solid var(--ivory, #f7f4ed);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-  margin-top: -9px;
-  transition: transform 0.1s ease;
+  border: 2.5px solid var(--ivory, #f7f4ed);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-#dn-slider:active::-webkit-slider-thumb {
-  transform: scale(1.12);
+.dn-preset-btns {
+  display: none;
 }
 
-#dn-slider::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(247, 244, 237, 0.28);
-}
-
-#dn-slider::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--gold, #c49a76);
-  border: 2px solid var(--ivory, #f7f4ed);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-}
-
-@media (max-width: 639px) {
+@media (max-width: 768px) {
   .day-night-controls {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 12px;
+    padding: 20px;
   }
 
   .day-night-slider-row {
@@ -936,12 +951,47 @@ header .brand-logo svg path[stroke="#F7F4ED"],
   }
 
   #dn-slider {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
+    display: none;
+  }
+
+  .dn-mobile-slider {
+    display: flex;
   }
 
   #dn-label {
     text-align: center;
+  }
+
+  .dn-preset-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .dn-preset-btn {
+    flex: 1;
+    min-height: 38px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(196, 154, 118, 0.45);
+    background: rgba(247, 244, 237, 0.06);
+    color: var(--ivory, #f7f4ed);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dn-preset-btn.is-active {
+    background: var(--gold, #c49a76);
+    color: var(--navy, #151e2b);
+    border-color: var(--gold, #c49a76);
+  }
+
+  .dn-preset-btn:focus-visible {
+    outline: 2px solid var(--gold, #c49a76);
+    outline-offset: 2px;
   }
 }
