@@ -814,3 +814,39 @@ header .brand-logo svg path[stroke="#F7F4ED"],
   border: 0;
   display: block;
 }
+
+.horizontal-gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+@media (min-width: 992px) {
+  .horizontal-gallery-card {
+    flex: 0 0 600px;
+    width: 600px;
+    height: 200px;
+  }
+
+  .horizontal-gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+
+@media (min-width: 1280px) {
+  .horizontal-gallery-card {
+    height: 300px;
+  }
+  
+}
+
+@media (min-width: 1536px) {
+  .horizontal-gallery-card {
+    height: 56vh;
+    height: 56svh;
+    height: 56dvh;
+  }
+} 

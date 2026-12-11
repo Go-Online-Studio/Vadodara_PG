@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,6 @@
   <meta property="og:title" content="Vadodara PG | Boys &amp; Girls PG Accommodation in Gotri, Vadodara">
   <meta property="og:description" content="A Comfortable Stay. A Better Everyday. Spacious rooms, wooden wardrobes, clean &amp; hygienic, safe environment behind GMERS Hospital, Gotri, Vadodara.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -123,8 +122,8 @@
       width: max-content;
       padding: 0 max(24px, calc((100vw - 1280px) / 2 + 24px));
     }
-    .horizontal-gallery-card { width: 380px; flex-shrink: 0; cursor: pointer; scroll-snap-align: start; }
-    .horizontal-gallery-card img { width: 100%; height: 280px; object-fit: cover; border-radius: var(--radius-md); transition: transform 0.35s ease; }
+    .horizontal-gallery-card { width: 380px; flex-shrink: 0; cursor: pointer; scroll-snap-align: start; padding: 10px 0;}
+    .horizontal-gallery-card img {border-radius: var(--radius-md); transition: transform 0.35s ease; }
     .horizontal-gallery-card:hover img { transform: scale(1.03); }
     .home-lightbox { position: fixed; inset: 0; background: rgba(21,30,43,0.92); z-index: 4000; display: none; align-items: center; justify-content: center; padding: 24px; }
     .home-lightbox.open { display: flex; }
@@ -146,6 +145,12 @@
       .horizontal-gallery-card { width: 78vw; max-width: 300px; }
     }
   </style>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Vadodara_PG" />
+  <link rel="manifest" href="/site.webmanifest" />
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -300,7 +305,7 @@
           <div class="day-night-controls">
             <div style="display:flex; align-items:center; gap:12px;">
               <i data-lucide="sun" width="20" height="20" class="text-gold"></i>
-              <input id="dn-slider" type="range" min="0" max="100" value="15" aria-label="Day to night lighting slider" style="width:200px; accent-color:var(--gold);">
+              <input id="dn-slider" type="range" min="0" max="100" value="15" aria-label="Day to night lighting slider" style="width:100%; max-width:220px; min-width:140px; height:36px; touch-action:none; cursor:pointer; accent-color:var(--gold);">
               <i data-lucide="moon" width="20" height="20" class="text-gold"></i>
             </div>
             <div id="dn-label" style="font-weight:600; color:var(--gold-light);">Bright Morning Atmosphere</div>
@@ -349,6 +354,12 @@
           </div>
           <div class="horizontal-gallery-card">
             <img src="assets/images/gallery/exterior-1.jpg" alt="Illustrative residential exterior" loading="lazy">
+          </div>
+          <div class="horizontal-gallery-card">
+            <img src="assets/images/rooms/room-triple-1.jpg" alt="Illustrative triple sharing room" loading="lazy">
+          </div>
+          <div class="horizontal-gallery-card">
+            <img src="assets/images/gallery/common-area-2.jpg" alt="Illustrative study and dining area" loading="lazy">
           </div>
         </div>
       </div>
@@ -577,6 +588,7 @@
         }
       };
       dnSlider.addEventListener("input", updateDayNight);
+      dnSlider.addEventListener("change", updateDayNight);
     }
 
     // Room Tour Hotspots
