@@ -303,9 +303,9 @@
           <img id="dn-img" class="day-night-img" src="assets/images/rooms/room-morning.jpg" alt="Illustrative room day to night lighting preview" loading="lazy">
           <div id="dn-tint" class="day-night-tint"></div>
           <div class="day-night-controls">
-            <div style="display:flex; align-items:center; gap:12px;">
+            <div class="day-night-slider-row">
               <i data-lucide="sun" width="20" height="20" class="text-gold"></i>
-              <input id="dn-slider" type="range" min="0" max="100" value="15" aria-label="Day to night lighting slider" style="width:100%; max-width:220px; min-width:140px; height:36px; touch-action:none; cursor:pointer; accent-color:var(--gold);">
+              <input id="dn-slider" type="range" min="0" max="100" value="15" aria-label="Day to night lighting slider">
               <i data-lucide="moon" width="20" height="20" class="text-gold"></i>
             </div>
             <div id="dn-label" style="font-weight:600; color:var(--gold-light);">Bright Morning Atmosphere</div>
@@ -569,26 +569,35 @@
       }
     });
 
-    // Day-to-Night Slider (switches between Morning, Evening, Night images)
+    // Day-to-Night Slider (switches between Morning, Afternoon, Evening, Night atmospheres)
     const dnSlider = document.getElementById("dn-slider");
     const dnImg = document.getElementById("dn-img");
+    const dnTint = document.getElementById("dn-tint");
     const dnLabel = document.getElementById("dn-label");
     if (dnSlider && dnImg && dnLabel) {
       const updateDayNight = () => {
         const v = Number(dnSlider.value);
-        if (v < 35) {
+        if (v <= 25) {
           if (!dnImg.src.includes("room-morning.jpg")) dnImg.src = "assets/images/rooms/room-morning.jpg";
+          if (dnTint) dnTint.style.backgroundColor = "transparent";
           dnLabel.textContent = "Bright Morning Atmosphere";
-        } else if (v < 70) {
+        } else if (v <= 50) {
+          if (!dnImg.src.includes("room-morning.jpg")) dnImg.src = "assets/images/rooms/room-morning.jpg";
+          if (dnTint) dnTint.style.backgroundColor = "rgba(196, 154, 118, 0.16)";
+          dnLabel.textContent = "Warm Afternoon Atmosphere";
+        } else if (v <= 75) {
           if (!dnImg.src.includes("room-evening.jpg")) dnImg.src = "assets/images/rooms/room-evening.jpg";
-          dnLabel.textContent = "Warm Evening Atmosphere";
+          if (dnTint) dnTint.style.backgroundColor = "rgba(196, 154, 118, 0.12)";
+          dnLabel.textContent = "Cozy Evening Atmosphere";
         } else {
           if (!dnImg.src.includes("room-night.jpg")) dnImg.src = "assets/images/rooms/room-night.jpg";
-          dnLabel.textContent = "Cozy Nighttime Atmosphere";
+          if (dnTint) dnTint.style.backgroundColor = "rgba(21, 30, 43, 0.22)";
+          dnLabel.textContent = "Peaceful Night Atmosphere";
         }
       };
       dnSlider.addEventListener("input", updateDayNight);
       dnSlider.addEventListener("change", updateDayNight);
+      updateDayNight();
     }
 
     // Room Tour Hotspots
