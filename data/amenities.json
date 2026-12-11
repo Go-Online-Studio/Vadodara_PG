@@ -1,0 +1,53 @@
+{
+  "confirmed": [
+    {
+      "id": "spacious-rooms",
+      "title": "Spacious Rooms",
+      "subtitle": "Room to breathe, study, and unwind",
+      "description": "Thoughtfully proportioned rooms that give you comfortable personal space for rest, study, and daily routines.",
+      "icon": "maximize-2",
+      "image": "assets/images/rooms/room-spacious-1.jpg",
+      "size": "large"
+    },
+    {
+      "id": "wooden-wardrobes",
+      "title": "Wooden Wardrobes",
+      "subtitle": "Dedicated personal storage",
+      "description": "Sturdy wooden wardrobes in every room to keep your clothing, books, and personal belongings neatly organized.",
+      "icon": "archive",
+      "image": "assets/images/rooms/room-double-1.jpg",
+      "size": "medium"
+    },
+    {
+      "id": "clean-hygienic",
+      "title": "Clean & Hygienic Environment",
+      "subtitle": "Maintained for everyday well-being",
+      "description": "A living environment that prioritizes cleanliness, fresh air, and hygienic upkeep across rooms and common spaces.",
+      "icon": "sparkles",
+      "image": "assets/images/gallery/common-area-1.jpg",
+      "size": "medium"
+    },
+    {
+      "id": "safe-environment",
+      "title": "Safe Environment",
+      "subtitle": "Peace of mind for residents & families",
+      "description": "Located in a peaceful residential society behind GMERS Hospital, focused on providing a secure and welcoming atmosphere.",
+      "icon": "shield-check",
+      "image": "assets/images/gallery/exterior-1.jpg",
+      "size": "wide"
+    }
+  ],
+  "futureConfigurable": [
+    { "id": "wifi", "title": "Wi-Fi", "confirmed": false },
+    { "id": "ac", "title": "Air Conditioning", "confirmed": false },
+    { "id": "laundry", "title": "Laundry", "confirmed": false },
+    { "id": "food", "title": "Food Services", "confirmed": false },
+    { "id": "parking", "title": "Parking", "confirmed": false },
+    { "id": "cctv", "title": "CCTV", "confirmed": false },
+    { "id": "hot-water", "title": "Hot Water", "confirmed": false },
+    { "id": "housekeeping", "title": "Housekeeping", "confirmed": false },
+    { "id": "study-tables", "title": "Study Tables", "confirmed": false },
+    { "id": "refrigerator", "title": "Refrigerator", "confirmed": false },
+    { "id": "power-backup", "title": "Power Backup", "confirmed": false }
+  ]
+}

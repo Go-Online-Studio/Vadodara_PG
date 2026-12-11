@@ -1,0 +1,619 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vadodara PG | Boys &amp; Girls PG Accommodation in Gotri, Vadodara</title>
+  <meta name="description" content="Discover Vadodara PG for boys and girls in Gotri, Vadodara. Spacious rooms, wooden wardrobes, clean and hygienic accommodation behind GMERS Hospital. Call +91 81558 87965 to enquire.">
+  <meta property="og:title" content="Vadodara PG | Boys &amp; Girls PG Accommodation in Gotri, Vadodara">
+  <meta property="og:description" content="A Comfortable Stay. A Better Everyday. Spacious rooms, wooden wardrobes, clean &amp; hygienic, safe environment behind GMERS Hospital, Gotri, Vadodara.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/preloader.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Vadodara PG",
+    "description": "PG Accommodation for Boys & Girls in Gotri, Vadodara featuring spacious rooms, wooden wardrobes, clean & hygienic surroundings, and a safe environment.",
+    "telephone": "+918155887965",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Emperor Building, SB-15, Jayesh Colony, Fatehgunj",
+      "addressLocality": "Vadodara",
+      "addressRegion": "Gujarat",
+      "postalCode": "390008",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+  <style>
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background-color: var(--navy);
+      color: var(--ivory);
+      overflow: hidden;
+      padding: 120px 0 140px;
+    }
+    .hero-slides { position: absolute; inset: 0; z-index: 0; }
+    .hero-slide {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(105deg, rgba(21,30,43,0.9) 0%, rgba(21,30,43,0.68) 55%, rgba(21,30,43,0.45) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; text-align: center; }
+    .hero-location {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 8px 16px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold); background: rgba(21,30,43,0.65);
+      color: var(--gold-light); font-size: 0.84rem; font-weight: 600; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      color: var(--ivory); margin-bottom: 20px; line-height: 1.1;
+    }
+    .hero-sub { font-size: 1.12rem; color: rgba(247,244,237,0.88); margin: 0 auto 32px; max-width: 580px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .availability-panel {
+      position: relative; z-index: 10; margin-top: -64px;
+      background: var(--white); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-gold); box-shadow: var(--shadow-lg);
+      padding: 28px 32px;
+    }
+    .availability-form {
+      display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 16px; align-items: end;
+    }
+    .split-about { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
+    .about-img-stack { position: relative; padding-bottom: 40px; padding-right: 32px; }
+    .about-img-secondary {
+      position: absolute; bottom: 0; right: 0; width: 52%;
+      border: 6px solid var(--ivory); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+    }
+    .day-night-box {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-gold); box-shadow: var(--shadow-lg);
+    }
+    .day-night-img { width: 100%; height: 460px; object-fit: cover; transition: filter 0.3s ease; }
+    .day-night-tint { position: absolute; inset: 0; pointer-events: none; transition: background 0.3s ease; }
+    .day-night-controls {
+      background: var(--navy); color: var(--ivory); padding: 24px 32px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .tour-container { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
+    .tour-img { width: 100%; height: 480px; object-fit: cover; }
+    .hotspot {
+      position: absolute; width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gold); color: var(--navy); border: 3px solid var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      transform: translate(-50%, -50%); transition: transform 0.25s ease;
+    }
+    .hotspot:hover { transform: translate(-50%, -50%) scale(1.15); }
+    .horizontal-gallery-wrap {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--nav-height) + 32px) 0 48px;
+      overflow: hidden;
+    }
+    .horizontal-gallery-scroller {
+      width: 100%;
+      overflow: hidden;
+    }
+    .horizontal-gallery-track {
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      padding: 0 max(24px, calc((100vw - 1280px) / 2 + 24px));
+    }
+    .horizontal-gallery-card { width: 380px; flex-shrink: 0; cursor: pointer; scroll-snap-align: start; }
+    .horizontal-gallery-card img { width: 100%; height: 280px; object-fit: cover; border-radius: var(--radius-md); transition: transform 0.35s ease; }
+    .horizontal-gallery-card:hover img { transform: scale(1.03); }
+    .home-lightbox { position: fixed; inset: 0; background: rgba(21,30,43,0.92); z-index: 4000; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .home-lightbox.open { display: flex; }
+    .home-lightbox img { max-width: 90vw; max-height: 82vh; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
+    @media (max-width: 960px) {
+      .availability-form { grid-template-columns: 1fr 1fr; }
+      .split-about { grid-template-columns: 1fr; }
+      .horizontal-gallery-scroller {
+        overflow: hidden;
+      }
+      .horizontal-gallery-track {
+        padding: 0 24px;
+      }
+    }
+    @media (max-width: 600px) {
+      .availability-form { grid-template-columns: 1fr; }
+      .day-night-img, .tour-img { height: 320px; }
+      .horizontal-gallery-track { padding: 0 16px; gap: 16px; }
+      .horizontal-gallery-card { width: 78vw; max-width: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Welcome Home Preloader -->
+  <div id="gotri-preloader" class="gotri-preloader" role="status" aria-label="Loading Vadodara PG">
+    <div class="gotri-loader-inner">
+      <img src="assets/logo.png" alt="Vadodara PG" class="brand-logo-img" width="40" height="40">
+      <div class="gotri-loader-brand">Vadodara PG</div>
+      <div class="gotri-loader-tagline">YOUR HOME AWAY FROM HOME</div>
+      <div class="gotri-loader-line" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar navbar-transparent">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Vadodara PG Home">
+        <img src="assets/logo.png" alt="Vadodara PG" class="brand-logo-img" width="40" height="40">
+        <div class="brand-logo-text">
+          <span class="brand-logo-name">Vadodara PG</span>
+          
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="rooms.html" class="nav-link">Rooms</a>
+        <a href="amenities.html" class="nav-link">Amenities</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="faq.html" class="nav-link">FAQs</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary magnetic-btn" data-open-booking>Book a Visit</button>
+        <a href="tel:+918155887965" class="nav-call-btn" aria-label="Call Vadodara PG">
+          <i data-lucide="phone" width="18" height="18"></i>
+        </a>
+        <button type="button" class="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu" aria-label="Mobile Navigation">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="rooms.html" class="nav-link">Rooms</a>
+    <a href="amenities.html" class="nav-link">Amenities</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="faq.html" class="nav-link">FAQs</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <button type="button" class="btn btn-primary" data-open-booking>Book a Visit</button>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-slides">
+        <div class="hero-slide active">
+          <img src="assets/images/rooms/room-spacious-1.jpg" alt="Illustrative spacious PG bedroom with wooden wardrobe">
+        </div>
+        <div class="hero-slide">
+          <img src="assets/images/rooms/room-double-1.jpg" alt="Illustrative double sharing PG room">
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-location">
+          <i style="flex-shrink: 0;" data-lucide="map-pin" width="15" height="15"></i>
+          <span>Emperor Building, SB-15, Jayesh Colony, Fatehgunj, Vadodara, 390008</span>
+        </div>
+        <h1>Find Your <span class="text-gold">Home Away</span> From Home.</h1>
+        <p class="hero-sub">Experience comfortable and welcoming PG accommodation for boys and girls in the heart of Gotri, Vadodara.</p>
+        <div class="hero-ctas">
+          <a href="rooms.html" class="btn btn-primary magnetic-btn">Explore Rooms</a>
+          <button type="button" class="btn btn-outline magnetic-btn" data-open-booking>Schedule a Visit</button>
+          <a href="tel:+918155887965" class="btn btn-outline">Call Now</a>
+        </div>
+      </div>
+      <span class="illustrative-badge">Illustrative Interior Image</span>
+    </section>
+
+    <!-- About Vadodara PG -->
+    <section class="section">
+      <div class="container split-about">
+        <div class="about-img-stack reveal-up">
+          <div class="img-wrap" style="border: 1px solid var(--border-gold);">
+            <img src="assets/images/rooms/room-spacious-1.jpg" alt="Illustrative spacious room at Vadodara PG" loading="lazy">
+            <span class="illustrative-badge">Illustrative Image</span>
+          </div>
+          <div class="about-img-secondary img-wrap">
+            <img src="assets/images/gallery/common-area-1.jpg" alt="Illustrative clean common lounge" loading="lazy">
+          </div>
+        </div>
+        <div class="reveal-up">
+          <span class="eyebrow">About Vadodara PG</span>
+          <h2 style="font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 20px;">More Than Just a Place to Stay.</h2>
+          <p class="text-muted" style="margin-bottom: 28px; font-size: 1.05rem;">
+            Vadodara PG offers welcoming accommodation for boys and girls in Gotri, Vadodara. Located behind GMERS Hospital, our PG focuses on spacious rooms, wooden wardrobes, cleanliness and a safe living environment, making it a convenient accommodation option for students and working professionals.
+          </p>
+          <a href="about.html" class="btn btn-outline-dark">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Vadodara PG -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="reveal-up" style="max-width: 620px; margin-bottom: 48px;">
+          <span class="eyebrow">Confirmed Facilities</span>
+          <h2 style="font-size: clamp(1.9rem, 3.4vw, 2.6rem);">Why Choose Vadodara PG</h2>
+        </div>
+        <div class="grid-4 stagger-grid">
+          <div class="card stagger-item">
+            <i data-lucide="maximize-2" width="28" height="28" class="text-gold" style="margin-bottom:16px;"></i>
+            <h3 style="font-size:1.25rem; margin-bottom:10px;">Spacious Rooms</h3>
+            <p class="text-muted" style="font-size:0.94rem;">Comfortable living spaces designed for everyday convenience.</p>
+          </div>
+          <div class="card stagger-item">
+            <i data-lucide="archive" width="28" height="28" class="text-gold" style="margin-bottom:16px;"></i>
+            <h3 style="font-size:1.25rem; margin-bottom:10px;">Wooden Wardrobes</h3>
+            <p class="text-muted" style="font-size:0.94rem;">Dedicated storage space to keep your personal belongings organized.</p>
+          </div>
+          <div class="card stagger-item">
+            <i data-lucide="sparkles" width="28" height="28" class="text-gold" style="margin-bottom:16px;"></i>
+            <h3 style="font-size:1.25rem; margin-bottom:10px;">Clean &amp; Hygienic</h3>
+            <p class="text-muted" style="font-size:0.94rem;">A living environment that prioritizes cleanliness and everyday comfort.</p>
+          </div>
+          <div class="card stagger-item">
+            <i data-lucide="shield-check" width="28" height="28" class="text-gold" style="margin-bottom:16px;"></i>
+            <h3 style="font-size:1.25rem; margin-bottom:10px;">Safe Environment</h3>
+            <p class="text-muted" style="font-size:0.94rem;">Accommodation focused on providing a comfortable and secure living atmosphere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day-to-Night Room Experience -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal-up" style="max-width: 640px; margin-bottom: 36px;">
+          <span class="eyebrow">Visual Experience</span>
+          <h2 style="font-size: clamp(1.9rem, 3.4vw, 2.6rem);">Comfort From Morning to Night.</h2>
+          <p class="text-muted">Slide to preview how a welcoming room atmosphere transitions from bright morning daylight to a cozy nighttime retreat (illustrative visual experience).</p>
+        </div>
+        <div class="day-night-box reveal-up">
+          <img id="dn-img" class="day-night-img" src="assets/images/rooms/room-morning.jpg" alt="Illustrative room day to night lighting preview" loading="lazy">
+          <div id="dn-tint" class="day-night-tint"></div>
+          <div class="day-night-controls">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <i data-lucide="sun" width="20" height="20" class="text-gold"></i>
+              <input id="dn-slider" type="range" min="0" max="100" value="15" aria-label="Day to night lighting slider" style="width:200px; accent-color:var(--gold);">
+              <i data-lucide="moon" width="20" height="20" class="text-gold"></i>
+            </div>
+            <div id="dn-label" style="font-weight:600; color:var(--gold-light);">Bright Morning Atmosphere</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Room Tour -->
+    <section class="section bg-beige">
+      <div class="container">
+        <div class="reveal-up" style="max-width: 640px; margin-bottom: 36px;">
+          <span class="eyebrow">Room Highlights</span>
+          <h2 style="font-size: clamp(1.9rem, 3.4vw, 2.6rem);">Take a Look Inside.</h2>
+          <p class="text-muted">Click the gold markers on this illustrative room preview to explore key confirmed features.</p>
+        </div>
+        <div class="tour-container reveal-up">
+          <img src="assets/images/rooms/room-double-1.jpg" class="tour-img" alt="Illustrative room tour preview" loading="lazy">
+          <span class="illustrative-badge">Illustrative Interior</span>
+          <button type="button" class="hotspot" style="top:62%; left:30%;" data-hotspot="Comfortable Bed Area — Neat sleeping arrangement designed for daily rest." aria-label="Bed Area">+</button>
+          <button type="button" class="hotspot" style="top:42%; left:76%;" data-hotspot="Wooden Wardrobes — Dedicated storage space to keep your personal belongings organized." aria-label="Wooden Wardrobe">+</button>
+          <button type="button" class="hotspot" style="top:72%; left:55%;" data-hotspot="Spacious Rooms — Open floor space for comfortable everyday movement." aria-label="Room Space">+</button>
+        </div>
+        <div id="hotspot-panel" class="card" style="margin-top:20px; padding:20px 24px; display:none;">
+          <p id="hotspot-text" style="font-weight:600; color:var(--navy);"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Interior Gallery -->
+    <section class="section horizontal-gallery-wrap">
+      <div class="container" style="margin-bottom:36px;">
+        <span class="eyebrow">Interior Preview</span>
+        <h2 style="font-size: clamp(1.9rem, 3.4vw, 2.6rem);">Spaces Designed for Everyday Living</h2>
+      </div>
+      <div class="horizontal-gallery-scroller">
+        <div class="horizontal-gallery-track">
+          <div class="horizontal-gallery-card">
+            <img src="assets/images/rooms/room-spacious-1.jpg" alt="Illustrative private room" loading="lazy">
+          </div>
+          <div class="horizontal-gallery-card">
+            <img src="assets/images/rooms/room-double-1.jpg" alt="Illustrative double sharing room" loading="lazy">
+          </div>
+          <div class="horizontal-gallery-card">
+            <img src="assets/images/gallery/common-area-1.jpg" alt="Illustrative common lounge" loading="lazy">
+          </div>
+          <div class="horizontal-gallery-card">
+            <img src="assets/images/gallery/exterior-1.jpg" alt="Illustrative residential exterior" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Connectivity -->
+    <section class="section bg-white">
+      <div class="container grid-2" style="align-items:center;">
+        <div class="reveal-up">
+          <span class="eyebrow">Location &amp; Connectivity</span>
+          <h2 style="font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom:18px;">Stay Connected. Stay Comfortable.</h2>
+          <p class="text-muted" style="margin-bottom:20px;">
+            <strong>Vadodara PG</strong><br>
+            Emperor Building, SB-15, Jayesh Colony,<br>Fatehgunj, Vadodara, 390008.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Emperor+Building+SB-15+Jayesh+Colony+Fatehgunj+Vadodara+390008" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get Directions</a>
+            <button type="button" class="btn btn-outline-dark" data-copy="Emperor Building, SB-15, Jayesh Colony, Fatehgunj, Vadodara, 390008" data-copy-label="Address copied!">Copy Address</button>
+          </div>
+        </div>
+        <div class="mapWrap">
+          <iframe title="VADODARA PG Map"  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d59053.69127269107!2d73.11247584863283!3d22.3212963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fcffbe06555ed%3A0xca401347af32f1fc!2sVadodara%20PG%20boys%20%26%20girls!5e0!3m2!1sen!2sin!4v1796976097322!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:16px;">
+            <img src="assets/logo.png" alt="Vadodara PG" class="brand-logo-img" width="40" height="40">
+            <div class="brand-logo-text">
+              <span class="brand-logo-name">Vadodara PG</span>
+              
+            </div>
+          </a>
+          <p style="color:var(--gold); font-weight:600; margin-bottom:10px;">A Comfortable Stay. A Better Everyday.</p>
+          <p style="font-size:0.9rem;">Emperor Building, SB-15, Jayesh Colony, Fatehgunj, Vadodara, 390008.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="amenities.html">Amenities</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Confirmed Facilities</h4>
+          <ul class="footer-links">
+            <li>Spacious Rooms</li>
+            <li>Wooden Wardrobes</li>
+            <li>Clean &amp; Hygienic</li>
+            <li>Safe Environment</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact &amp; Visit</h4>
+          <p style="font-size:0.9rem; margin-bottom:10px;">
+            <a href="tel:+918155887965" style="color:var(--gold); font-weight:600;">+91 81558 87965</a>
+          </p>
+          <p style="font-size:0.88rem; margin-bottom:16px;">Emperor Building, SB-15, Jayesh Colony, Fatehgunj, Vadodara, 390008.</p>
+          <button type="button" class="btn btn-primary" data-open-booking>Schedule a Visit</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year></span> All Rights Reserved by Vadodara PG | Developed by <a href="https://shriiitrackingsolution.in/" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:600;">Shriii Tracking Solution</a></span>
+        <div style="display:flex; gap:20px; align-items:center;">
+          <a href="privacy.html">Privacy Policy</a>
+          <button type="button" data-back-to-top style="color:var(--gold); font-weight:600;">Back to Top &uarr;</button>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true">Vadodara PG</div>
+    </div>
+  </footer>
+
+  <!-- Floating Contact Widget (Desktop) -->
+  <div class="floating-widget">
+    <div class="floating-actions">
+      <a href="tel:+918155887965" class="floating-action-item"><i data-lucide="phone" width="16" height="16"></i> Call Now</a>
+      <a href="https://wa.me/918155887965" target="_blank" rel="noopener noreferrer" class="floating-action-item"><i data-lucide="message-circle" width="16" height="16"></i> WhatsApp</a>
+      <button type="button" class="floating-action-item" data-open-booking><i data-lucide="calendar" width="16" height="16"></i> Book a Visit</button>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Emperor+Building+SB-15+Jayesh+Colony+Fatehgunj+Vadodara+390008" target="_blank" rel="noopener noreferrer" class="floating-action-item"><i data-lucide="map-pin" width="16" height="16"></i> Get Directions</a>
+    </div>
+    <button type="button" class="floating-toggle" aria-label="Contact options" aria-expanded="false">
+      <i data-lucide="message-square" width="24" height="24"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:+918155887965"><i data-lucide="phone" width="16" height="16"></i> Call</a>
+    <button type="button" class="sticky-primary" data-open-booking><i data-lucide="calendar" width="16" height="16"></i> Enquire</button>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Emperor+Building+SB-15+Jayesh+Colony+Fatehgunj+Vadodara+390008" target="_blank" rel="noopener noreferrer"><i data-lucide="map-pin" width="16" height="16"></i> Directions</a>
+  </div>
+
+  <!-- Global Booking / Schedule a Visit Modal -->
+  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      <h2 id="booking-modal-title" style="font-size:1.75rem; margin-bottom:6px;">Schedule a Visit / Enquire</h2>
+      <p class="text-muted" style="font-size:0.9rem; margin-bottom:20px;">Note: Submitting a visit enquiry is not a confirmed reservation. Our team will share availability and rental details.</p>
+      <form id="booking-form">
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label class="form-label" for="bf-name">Full Name *</label>
+            <input id="bf-name" name="fullName" type="text" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bf-mobile">Mobile Number *</label>
+            <input id="bf-mobile" name="mobile" type="tel" class="form-control" required>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label class="form-label" for="bf-email">Email Address (Optional)</label>
+            <input id="bf-email" name="email" type="email" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bf-pref">Accommodation *</label>
+            <select id="bf-pref" name="preference" class="form-control">
+              <option value="Boys">Boys Accommodation</option>
+              <option value="Girls">Girls Accommodation</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label class="form-label" for="bf-occ">Student or Working Professional</label>
+            <select id="bf-occ" name="occupation" class="form-control">
+              <option value="Student">Student</option>
+              <option value="Working Professional">Working Professional</option>
+              <option value="Intern">Intern</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bf-room">Preferred Room Type</label>
+            <select id="bf-room" name="roomType" class="form-control">
+              <option value="Private Room">Private Room</option>
+              <option value="Double Sharing">Double Sharing</option>
+              <option value="Triple Sharing">Triple Sharing</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group">
+            <label class="form-label" for="bf-movein">Expected Move-in Date</label>
+            <input id="bf-movein" name="moveIn" type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bf-visit">Preferred Visit Date</label>
+            <input id="bf-visit" name="visitDate" type="date" class="form-control">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bf-req">Additional Requirements</label>
+          <textarea id="bf-req" name="requirements" rows="2" class="form-control" placeholder="Any questions or preferences..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Enquiry</button>
+      </form>
+      <div id="booking-success" style="display:none; text-align:center; padding:20px 0;">
+        <h3 style="margin-bottom:10px;">Enquiry Ready</h3>
+        <p class="text-muted" style="margin-bottom:20px;">Send your enquiry directly via WhatsApp or call us at +91 81558 87965.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+          <a id="booking-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Send via WhatsApp</a>
+          <a href="tel:+918155887965" class="btn btn-navy">Call +91 81558 87965</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Gallery Lightbox -->
+  <div id="home-lightbox" class="home-lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button id="home-lightbox-close" type="button" class="modal-close" style="color:var(--ivory); background:rgba(255,255,255,0.15);" aria-label="Close">&times;</button>
+    <div style="text-align:center;">
+      <img id="home-lightbox-img" src="" alt="">
+      <p id="home-lightbox-caption" style="color:var(--ivory); margin-top:12px; font-size:0.95rem;"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/preloader.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script>
+    // Quick Availability Form -> Opens Booking Modal
+    document.getElementById("quick-availability-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (window.openBookingModal) {
+        window.openBookingModal({
+          preference: document.getElementById("qa-pref").value,
+          roomType: document.getElementById("qa-room").value,
+          moveIn: document.getElementById("qa-date").value,
+          requirements: document.getElementById("qa-budget").value ? "Budget: " + document.getElementById("qa-budget").value : ""
+        });
+      }
+    });
+
+    // Day-to-Night Slider (switches between Morning, Evening, Night images)
+    const dnSlider = document.getElementById("dn-slider");
+    const dnImg = document.getElementById("dn-img");
+    const dnLabel = document.getElementById("dn-label");
+    if (dnSlider && dnImg && dnLabel) {
+      const updateDayNight = () => {
+        const v = Number(dnSlider.value);
+        if (v < 35) {
+          if (!dnImg.src.includes("room-morning.jpg")) dnImg.src = "assets/images/rooms/room-morning.jpg";
+          dnLabel.textContent = "Bright Morning Atmosphere";
+        } else if (v < 70) {
+          if (!dnImg.src.includes("room-evening.jpg")) dnImg.src = "assets/images/rooms/room-evening.jpg";
+          dnLabel.textContent = "Warm Evening Atmosphere";
+        } else {
+          if (!dnImg.src.includes("room-night.jpg")) dnImg.src = "assets/images/rooms/room-night.jpg";
+          dnLabel.textContent = "Cozy Nighttime Atmosphere";
+        }
+      };
+      dnSlider.addEventListener("input", updateDayNight);
+    }
+
+    // Room Tour Hotspots
+    document.querySelectorAll("[data-hotspot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = document.getElementById("hotspot-panel");
+        const text = document.getElementById("hotspot-text");
+        if (panel && text) {
+          text.textContent = btn.getAttribute("data-hotspot");
+          panel.style.display = "block";
+        }
+      });
+    });
+
+    // Home Horizontal Gallery Lightbox
+    const homeLightbox = document.getElementById("home-lightbox");
+    const homeLightboxImg = document.getElementById("home-lightbox-img");
+    const homeLightboxCaption = document.getElementById("home-lightbox-caption");
+    const homeLightboxClose = document.getElementById("home-lightbox-close");
+    document.querySelectorAll(".horizontal-gallery-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        if (!homeLightbox || !homeLightboxImg) return;
+        homeLightboxImg.src = img.src;
+        homeLightboxImg.alt = img.alt;
+        if (homeLightboxCaption) homeLightboxCaption.textContent = img.alt;
+        homeLightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+    const closeHomeLightbox = () => {
+      if (!homeLightbox) return;
+      homeLightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    };
+    homeLightboxClose?.addEventListener("click", closeHomeLightbox);
+    homeLightbox?.addEventListener("click", (e) => { if (e.target === homeLightbox) closeHomeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHomeLightbox(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* ==========================================================================
+   GOTRI PG - "Welcome Home" Cinematic Preloader
+   Lightweight, GPU-accelerated (transform & opacity), zero dependencies.
+   ========================================================================== */
+
+.gotri-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--navy, #151E2B);
+  background-image: radial-gradient(circle at 50% 48%, rgba(196, 154, 118, 0.12) 0%, rgba(21, 30, 43, 0) 58%);
+  color: var(--ivory, #F7F4ED);
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.gotri-preloader.is-leaving {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.gotri-preloader.is-hidden {
+  display: none !important;
+}
+
+.gotri-loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.gotri-preloader.is-leaving .gotri-loader-inner {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* Phase 2: House Logo Drawing */
+.gotri-preloader .brand-logo-img {
+  width: clamp(72px, 10vw, 92px);
+  height: clamp(72px, 10vw, 92px);
+  padding: 12px;
+  background: var(--ivory, #F7F4ED);
+  border-radius: 50%;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  margin-bottom: 18px;
+}
+
+.gotri-loader-logo {
+  width: clamp(68px, 10vw, 88px);
+  height: clamp(68px, 10vw, 88px);
+  margin-bottom: 18px;
+}
+
+.gotri-loader-roof {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: gotriDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.gotri-loader-walls {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: gotriDraw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.gotri-loader-door {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  animation: gotriDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.gotri-loader-door-glow {
+  opacity: 0;
+  animation: gotriDoorGlow 0.55s ease 0.55s forwards;
+}
+
+@keyframes gotriDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gotriDoorGlow {
+  0% { opacity: 0; }
+  100% { opacity: 0.9; }
+}
+
+/* Phase 3: Brand Name & Tagline */
+.gotri-loader-brand {
+  font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ivory, #F7F4ED);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: gotriTextUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
+}
+
+.gotri-loader-tagline {
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: clamp(0.7rem, 1.5vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold, #C49A76);
+  margin-top: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: gotriTextUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+@keyframes gotriTextUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Phase 4: Minimal Gold Line Indicator */
+.gotri-loader-line {
+  width: 96px;
+  height: 1.5px;
+  background-color: var(--gold, #C49A76);
+  margin-top: 22px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: gotriLineReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+}
+
+@keyframes gotriLineReveal {
+  to { transform: scaleX(1); }
+}
+
+/* Phase 5: Connected Hero Reveal */
+.gotri-hero-ready .hero-slide.active img {
+  transform: scale(1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gotri-preloader {
+    display: none !important;
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "boys-private",
+    "title": "Boys Private Room",
+    "category": "boys",
+    "sharing": "Private Room",
+    "description": "A spacious, well-ventilated private room tailored for male students and working professionals seeking quiet focus and everyday comfort.",
+    "image": "assets/images/rooms/room-spacious-1.jpg",
+    "isIllustrative": true,
+    "facilities": ["Spacious Rooms", "Wooden Wardrobes", "Clean & Hygienic", "Safe Environment"],
+    "pricing": "Contact for Pricing",
+    "availability": "Enquire for Availability",
+    "gallery": [
+      "assets/images/rooms/room-spacious-1.jpg",
+      "assets/images/gallery/common-area-1.jpg"
+    ]
+  },
+  {
+    "id": "boys-double",
+    "title": "Boys Double Sharing",
+    "category": "boys",
+    "sharing": "Double Sharing",
+    "description": "Balanced twin-sharing accommodation with individual wooden wardrobes and ample floor space for a comfortable shared stay.",
+    "image": "assets/images/rooms/room-double-1.jpg",
+    "isIllustrative": true,
+    "facilities": ["Spacious Rooms", "Wooden Wardrobes", "Clean & Hygienic", "Safe Environment"],
+    "pricing": "Contact for Pricing",
+    "availability": "Enquire for Availability",
+    "gallery": [
+      "assets/images/rooms/room-double-1.jpg",
+      "assets/images/rooms/room-spacious-1.jpg"
+    ]
+  },
+  {
+    "id": "girls-private",
+    "title": "Girls Private Room",
+    "category": "girls",
+    "sharing": "Private Room",
+    "description": "A serene, secure private room designed for female students, medical interns, and working professionals near GMERS Hospital.",
+    "image": "assets/images/rooms/room-spacious-1.jpg",
+    "isIllustrative": true,
+    "facilities": ["Spacious Rooms", "Wooden Wardrobes", "Clean & Hygienic", "Safe Environment"],
+    "pricing": "Contact for Pricing",
+    "availability": "Enquire for Availability",
+    "gallery": [
+      "assets/images/rooms/room-spacious-1.jpg",
+      "assets/images/gallery/common-area-1.jpg"
+    ]
+  },
+  {
+    "id": "girls-double",
+    "title": "Girls Double Sharing",
+    "category": "girls",
+    "sharing": "Double Sharing",
+    "description": "Welcoming double-sharing room featuring dedicated wooden wardrobes, clean surroundings, and a safe residential atmosphere.",
+    "image": "assets/images/rooms/room-double-1.jpg",
+    "isIllustrative": true,
+    "facilities": ["Spacious Rooms", "Wooden Wardrobes", "Clean & Hygienic", "Safe Environment"],
+    "pricing": "Contact for Pricing",
+    "availability": "Enquire for Availability",
+    "gallery": [
+      "assets/images/rooms/room-double-1.jpg",
+      "assets/images/gallery/exterior-1.jpg"
+    ]
+  }
+]

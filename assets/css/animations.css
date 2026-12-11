@@ -1,0 +1,110 @@
+/* ==========================================================================
+   GOTRI PG - Animations & Signature Opening Sequence
+   ========================================================================== */
+
+/* Signature Double-Door Opening Overlay */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.intro-overlay.hidden {
+  display: none;
+}
+
+.intro-door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: var(--navy);
+  z-index: 1;
+}
+
+.intro-door-left {
+  left: 0;
+  border-right: 1px solid rgba(196, 154, 118, 0.35);
+}
+
+.intro-door-right {
+  right: 0;
+  border-left: 1px solid rgba(196, 154, 118, 0.35);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-logo-svg {
+  width: 88px;
+  height: 88px;
+}
+
+.intro-brand-name {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+}
+
+.intro-tagline {
+  font-size: 1rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  z-index: 3;
+  color: rgba(247, 244, 237, 0.7);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border: 1px solid rgba(196, 154, 118, 0.35);
+  border-radius: var(--radius-pill);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.intro-skip:hover {
+  color: var(--ivory);
+  border-color: var(--gold);
+}
+
+/* Ken Burns Effect for Hero Slides */
+@keyframes kenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+.hero-slide.active img {
+  animation: kenBurns 12s ease-out forwards;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .intro-overlay {
+    display: none !important;
+  }
+}
