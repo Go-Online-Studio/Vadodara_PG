@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const whatsappBtn = document.getElementById("booking-whatsapp-btn");
 
   const DEFAULT_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzTd1mT4K-98izulIF1TvzPlLIa51o1IZJgVq_k4YJDw2gZ02QKm5nSU5JoSp65EgBH_w/exec";
+    "https://script.google.com/macros/s/AKfycbwy5LmmZ6_wizvASV5I-cs-MTM-RNjBMPf5Gs0Gm5lF0xMKQFpu7Ynr1L8HoMoS1DHA4w/exec";
 
   const notify = (msg) => {
     if (typeof window.showToast === "function") {
