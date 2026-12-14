@@ -50,10 +50,18 @@
     .progress-fill { height: 100%; background: var(--gold); width: 20%; transition: width 0.35s ease; }
     .finder-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 16px; }
     .finder-option {
-      padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
-      text-align: center; font-weight: 600; background: var(--ivory); transition: all 0.25s ease;
+      padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+      text-align: center; font-weight: 600; background: var(--ivory); transition: all 0.2s ease;
+      touch-action: manipulation; min-height: 52px;
     }
-    .finder-option.selected, .finder-option:hover { border-color: var(--gold); background: var(--navy); color: var(--ivory); }
+    .finder-option.selected { border-color: var(--gold); background: var(--navy); color: var(--ivory); }
+    @media (hover: hover) {
+      .finder-option:hover { border-color: var(--gold); background: var(--navy); color: var(--ivory); }
+    }
+    @media (max-width: 600px) {
+      .finder-box { padding: 22px 18px; }
+      .finder-options { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
     .calc-bar-track { height: 6px; background: var(--beige); border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .calc-bar-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.2s ease; }
   </style>
@@ -273,7 +281,7 @@
           <div class="finder-step" style="display:none;">
             <h3>What is your monthly budget?</h3>
             <p id="finder-budget-val" style="font-size:1.4rem; font-weight:700; color:var(--navy); margin:14px 0;">₹8,000/month</p>
-            <input id="finder-budget" type="range" min="4000" max="20000" step="500" value="8000" style="width:100%; accent-color:var(--gold);">
+            <input id="finder-budget" type="range" min="4000" max="20000" step="500" value="8000" style="width:100%; height:44px; touch-action:pan-y; cursor:pointer; accent-color:var(--gold);">
           </div>
           <div class="finder-step" style="display:none;">
             <h3>When are you planning to move in?</h3>
@@ -424,7 +432,7 @@
         </div>
         <div class="grid-2" style="gap:14px;">
           <div class="form-group"><label class="form-label" for="bf-occ">Student or Working Professional</label><select id="bf-occ" name="occupation" class="form-control"><option value="Student">Student</option><option value="Working Professional">Working Professional</option><option value="Intern">Intern</option><option value="Other">Other</option></select></div>
-          <div class="form-group"><label class="form-label" for="bf-room">Preferred Room Type</label><select id="bf-room" name="roomType" class="form-control"><option value="Private Room">Private Room</option><option value="Double Sharing">Double Sharing</option><option value="Triple Sharing">Triple Sharing</option></select></div>
+          <div class="form-group"><label class="form-label" for="bf-room">Preferred Room Type</label><select id="bf-room" name="roomType" class="form-control"><option value="Private Room">Private Room</option><option value="Double Sharing">Double Sharing</option><option value="Triple Sharing">Triple Sharing</option><option value="No Preference">No Preference</option></select></div>
         </div>
         <div class="grid-2" style="gap:14px;">
           <div class="form-group"><label class="form-label" for="bf-movein">Expected Move-in Date</label><input id="bf-movein" name="moveInDate" type="date" class="form-control"></div>

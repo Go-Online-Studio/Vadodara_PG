@@ -22,8 +22,7 @@
     document.body.classList.add("gotri-hero-ready");
   };
 
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
-  if (alreadySeen || prefersReduced || isMobile) {
+  if (alreadySeen || prefersReduced) {
     hideImmediately();
     return;
   }
@@ -43,12 +42,12 @@
     setTimeout(() => {
       preloader.classList.add("is-hidden");
       preloader.setAttribute("aria-hidden", "true");
-    }, 780);
+    }, 680);
   };
 
-  // Normal ~1.45s sequence before curtain reveal
-  setTimeout(finishLoader, 1450);
+  // Smooth ~0.95s sequence before curtain reveal (fast on mobile & desktop)
+  setTimeout(finishLoader, 950);
 
-  // Fail-safe max 2.2s
-  setTimeout(finishLoader, 2200);
+  // Fail-safe max 1.7s
+  setTimeout(finishLoader, 1700);
 })();

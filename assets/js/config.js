@@ -4,8 +4,8 @@
  * are stored here for easy updates without editing individual HTML pages.
  */
 const GOTRI_CONFIG = {
-  businessName: "GOTRI PG",
-  businessCategory: "PG Accommodation for Boys & Girls",
+  businessName: "Vadodara PG",
+  businessCategory: "PG Accommodation",
   tagline: "A Comfortable Stay. A Better Everyday.",
   altHeading: "Your Home Away From Home in Vadodara.",
   phone: "+91 81558 87965",

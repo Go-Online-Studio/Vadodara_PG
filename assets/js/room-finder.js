@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <strong>Target Budget:</strong> ₹${Number(answers.budget).toLocaleString("en-IN")}/month<br>
         <strong>Expected Move-in:</strong> ${answers.moveIn || "Flexible"}
       `;
-      const msg = `Hello GOTRI PG,\n\nI completed the Room Finder:\n- Profile: ${answers.occupation}\n- Accommodation: ${answers.preference}\n- Room Type: ${answers.roomType}\n- Budget: ₹${answers.budget}/month\n- Move-in: ${answers.moveIn || "Flexible"}\n\nPlease share availability and pricing details.`;
+      const msg = `Hello Vadodara PG,\n\nI completed the Room Finder:\n- Profile: ${answers.occupation}\n- Accommodation: ${answers.preference}\n- Room Type: ${answers.roomType}\n- Budget: ₹${answers.budget}/month\n- Move-in: ${answers.moveIn || "Flexible"}\n\nPlease share availability and pricing details.`;
       const cfg = window.GOTRI_CONFIG || { whatsappBaseUrl: "https://wa.me/918155887965" };
       if (whatsappBtn) {
         whatsappBtn.href = `${cfg.whatsappBaseUrl}?text=${encodeURIComponent(msg)}`;
@@ -120,9 +120,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.openBookingModal) {
         window.openBookingModal({
           occupation: answers.occupation,
-          preference: answers.preference === "Girls PG" ? "Girls" : "Boys",
+          accommodation: answers.preference === "Girls PG" ? "Girls" : "Boys",
           roomType: answers.roomType,
-          moveIn: answers.moveIn,
+          moveInDate: answers.moveIn,
           requirements: `Budget approx ₹${answers.budget}/month (${answers.occupation})`
         });
       }

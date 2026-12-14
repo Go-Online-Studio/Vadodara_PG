@@ -51,7 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
         form.elements["occupation"].value = prefill.occupation;
       }
       if (prefill.roomType && form.elements["roomType"]) {
-        form.elements["roomType"].value = prefill.roomType;
+        const roomSelect = form.elements["roomType"];
+        const hasOpt = Array.from(roomSelect.options).some((o) => o.value === prefill.roomType);
+        if (hasOpt) {
+          roomSelect.value = prefill.roomType;
+        }
       }
 
       const moveInField = form.elements["moveInDate"] || form.elements["moveIn"];

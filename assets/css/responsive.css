@@ -66,14 +66,24 @@
     backdrop-filter: none;
     background: rgba(21, 30, 43, 0.85);
     padding: 12px;
+    align-items: flex-start;
+    overflow-y: auto;
     transition: opacity 0.15s ease;
   }
   .modal-dialog {
-    padding: 24px;
-    max-height: 90dvh;
+    margin: auto 0;
+    padding: 22px 18px;
+    max-height: 88dvh;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     transition: transform 0.15s ease;
+  }
+  .form-control {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  button, a, input, select, textarea {
+    touch-action: manipulation;
   }
   .mapWrap {
     height: 280px;
