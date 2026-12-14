@@ -22,7 +22,8 @@
     document.body.classList.add("gotri-hero-ready");
   };
 
-  if (alreadySeen || prefersReduced) {
+  const isMobile = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+  if (alreadySeen || prefersReduced || isMobile) {
     hideImmediately();
     return;
   }

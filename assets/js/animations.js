@@ -20,9 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
-    if (window.innerWidth <= 960) {
-      ScrollTrigger.normalizeScroll(true);
-    }
 
     // Reveal elements on scroll
     gsap.utils.toArray(".reveal-up").forEach((el) => {
@@ -70,8 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
           horizTween = null;
         }
         gsap.set(horizTrack, { clearProps: "x,transform" });
-
-        ScrollTrigger.normalizeScroll(window.innerWidth <= 960);
 
         const getScrollDist = () => {
           const extraPadding = window.innerWidth <= 960 ? 24 : 0;

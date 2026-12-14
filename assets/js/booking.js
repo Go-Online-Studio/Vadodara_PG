@@ -103,23 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (form && form.dataset.bound !== "true") {
     form.dataset.bound = "true";
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn ? submitBtn.textContent : "Prepare Enquiry";
     let isSubmitting = false;
 
-    const setLoadingState = (loading) => {
-      isSubmitting = loading;
-      if (!submitBtn) return;
-      submitBtn.disabled = loading;
-      if (loading) {
-        submitBtn.innerHTML =
-          '<span class="btn-spinner" aria-hidden="true"></span>Preparing Enquiry...';
-      } else {
-        submitBtn.textContent = originalBtnText;
-      }
-    };
-
-    form.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (isSubmitting) return;
 
@@ -183,24 +169,28 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       const scriptUrl = cfg.enquiryScriptUrl || DEFAULT_SCRIPT_URL;
 
-      setLoadingState(true);
+      // Prevent accidental double-tap re-submissions while keeping UI instant
+      isSubmitting = true;
+      setTimeout(() => {
+        isSubmitting = false;
+      }, 600);
 
-      // Send enquiry to Google Apps Script in no-cors mode (compatible with GitHub Pages).
-      // Because no-cors returns an opaque response, we cannot verify server status directly;
-      // on network errors we log gracefully and still allow the user to proceed via WhatsApp.
+      // Dispatch Google Apps Script POST in the background with keepalive: true
+      // so mobile users never get stuck waiting on a slow redirect/spinner.
       try {
-        await fetch(scriptUrl, {
+        fetch(scriptUrl, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           body: payload
+        }).catch((err) => {
+          console.warn("Enquiry backend submission encountered a network error:", err);
         });
       } catch (err) {
-        console.warn("Enquiry backend submission encountered a network error:", err);
-      } finally {
-        setLoadingState(false);
+        console.warn("Enquiry backend submission failed:", err);
       }
 
-      // Prepare WhatsApp enquiry link and show the existing Enquiry Ready screen
+      // Prepare WhatsApp enquiry link and show the Enquiry Ready screen immediately
       const message = `Hello Vadodara PG,
 
 I am interested in your PG accommodation.
