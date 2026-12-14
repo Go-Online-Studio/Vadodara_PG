@@ -13,6 +13,8 @@ const GOTRI_CONFIG = {
   whatsappNumber: "918155887965",
   whatsappEnabled: true,
   whatsappBaseUrl: "https://wa.me/918155887965",
+  // Google Apps Script Web App endpoint for storing Visit / Enquiry submissions in Google Sheets
+  enquiryScriptUrl: "https://script.google.com/macros/s/AKfycbzTd1mT4K-98izulIF1TvzPlLIa51o1IZJgVq_k4YJDw2gZ02QKm5nSU5JoSp65EgBH_w/exec",
   address: {
     line1: "B-60, Mangalam Society, Rajesh Tower Road",
     line2: "Behind GMERS Hospital, Gotri",

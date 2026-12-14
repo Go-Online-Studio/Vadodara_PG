@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -419,14 +419,17 @@
           <div class="form-group"><label class="form-label" for="bf-mobile">Mobile Number *</label><input id="bf-mobile" name="mobile" type="tel" class="form-control" required></div>
         </div>
         <div class="grid-2" style="gap:14px;">
-          <div class="form-group"><label class="form-label" for="bf-pref">Accommodation *</label><select id="bf-pref" name="preference" class="form-control"><option value="Boys">Boys Accommodation</option><option value="Girls">Girls Accommodation</option></select></div>
-          <div class="form-group"><label class="form-label" for="bf-occ">Profile</label><select id="bf-occ" name="occupation" class="form-control"><option value="Student">Student</option><option value="Working Professional">Working Professional</option><option value="Intern">Intern</option><option value="Other">Other</option></select></div>
+          <div class="form-group"><label class="form-label" for="bf-email">Email Address (Optional)</label><input id="bf-email" name="email" type="email" class="form-control"></div>
+          <div class="form-group"><label class="form-label" for="bf-pref">Accommodation *</label><select id="bf-pref" name="accommodation" class="form-control"><option value="Boys">Boys Accommodation</option><option value="Girls">Girls Accommodation</option></select></div>
         </div>
         <div class="grid-2" style="gap:14px;">
+          <div class="form-group"><label class="form-label" for="bf-occ">Student or Working Professional</label><select id="bf-occ" name="occupation" class="form-control"><option value="Student">Student</option><option value="Working Professional">Working Professional</option><option value="Intern">Intern</option><option value="Other">Other</option></select></div>
           <div class="form-group"><label class="form-label" for="bf-room">Preferred Room Type</label><select id="bf-room" name="roomType" class="form-control"><option value="Private Room">Private Room</option><option value="Double Sharing">Double Sharing</option><option value="Triple Sharing">Triple Sharing</option></select></div>
-          <div class="form-group"><label class="form-label" for="bf-movein">Expected Move-in Date</label><input id="bf-movein" name="moveIn" type="date" class="form-control"></div>
         </div>
-        <div class="form-group"><label class="form-label" for="bf-visit">Preferred Visit Date</label><input id="bf-visit" name="visitDate" type="date" class="form-control"></div>
+        <div class="grid-2" style="gap:14px;">
+          <div class="form-group"><label class="form-label" for="bf-movein">Expected Move-in Date</label><input id="bf-movein" name="moveInDate" type="date" class="form-control"></div>
+          <div class="form-group"><label class="form-label" for="bf-visit">Preferred Visit Date</label><input id="bf-visit" name="visitDate" type="date" class="form-control"></div>
+        </div>
         <div class="form-group"><label class="form-label" for="bf-req">Additional Requirements</label><textarea id="bf-req" name="requirements" rows="2" class="form-control"></textarea></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Prepare Enquiry</button>
       </form>
