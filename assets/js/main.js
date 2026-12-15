@@ -12,26 +12,42 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = new Date().getFullYear();
   });
 
-  // Scroll Progress & Navbar State
+  // Scroll Progress & Navbar State (rAF-throttled, avoids forced layout reflow per scroll frame)
   const progressEl = document.querySelector(".scroll-progress");
   const navbar = document.querySelector(".navbar");
+  let cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  let scrollTicking = false;
 
-  const handleScroll = () => {
+  const updateDocHeight = () => {
+    cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateDocHeight, 200);
+  }, { passive: true });
+  window.addEventListener("load", updateDocHeight, { passive: true });
+
+  const applyScrollUI = () => {
+    scrollTicking = false;
     const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressEl && docHeight > 0) {
-      progressEl.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    if (progressEl && cachedDocHeight > 0) {
+      progressEl.style.width = `${Math.min(100, (scrollTop / cachedDocHeight) * 100)}%`;
     }
     if (navbar) {
-      if (scrollTop > 40) {
-        navbar.classList.add("scrolled");
-      } else {
-        navbar.classList.remove("scrolled");
-      }
+      navbar.classList.toggle("scrolled", scrollTop > 40);
+    }
+  };
+
+  const handleScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(applyScrollUI);
     }
   };
   window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
+  applyScrollUI();
 
   // Mobile Menu Toggle
   const hamburger = document.querySelector(".hamburger");

@@ -1,27 +1,64 @@
 /**
- * GOTRI PG - GSAP & ScrollTrigger Animations + Signature Opening Sequence
+ * Vadodara PG - Animations & Scroll Reveal Controller
+ * Uses lightweight IntersectionObserver on mobile (<= 768px) for lag-free scrolling,
+ * and GSAP ScrollTrigger on desktop (> 768px).
  */
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;
 
-  // Hero Slideshow
+  // Hero Slideshow (paused when document is hidden to save battery/CPU)
   const heroSlides = document.querySelectorAll(".hero-slide");
-  if (heroSlides.length > 1) {
+  if (heroSlides.length > 1 && !prefersReduced) {
     let currentSlide = 0;
     setInterval(() => {
+      if (document.hidden) return;
       heroSlides[currentSlide].classList.remove("active");
       currentSlide = (currentSlide + 1) % heroSlides.length;
       heroSlides[currentSlide].classList.add("active");
     }, 6000);
   }
 
-  if (prefersReduced || !window.gsap) return;
+  // On mobile viewports (<= 768px), skip heavy GSAP ScrollTrigger pinning/scrubbing
+  // and reveal elements via lightweight IntersectionObserver.
+  if (isMobileViewport || prefersReduced || !window.gsap) {
+    const revealTargets = document.querySelectorAll(".reveal-up, .stagger-item");
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      revealTargets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
+    );
+
+    revealTargets.forEach((el) => observer.observe(el));
+
+    // Fail-safe so above-the-fold or fast-scrolled elements never remain hidden
+    setTimeout(() => {
+      revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.1) {
+          el.classList.add("is-visible");
+        }
+      });
+    }, 650);
+    return;
+  }
 
   if (window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // Reveal elements on scroll
+    // Reveal elements on scroll (Desktop)
     gsap.utils.toArray(".reveal-up").forEach((el) => {
       gsap.from(el, {
         y: 32,
@@ -36,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Staggered cards
+    // Staggered cards (Desktop)
     gsap.utils.toArray(".stagger-grid").forEach((grid) => {
       const items = grid.querySelectorAll(".stagger-item");
       if (!items.length) return;
@@ -54,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Horizontal Gallery (Desktop & Mobile full-screen pin & scrub with debounced resize rebuild)
+    // Horizontal Gallery (Desktop pin & scrub)
     const horizTrack = document.querySelector(".horizontal-gallery-track");
     const horizWrap = document.querySelector(".horizontal-gallery-wrap");
     if (horizTrack && horizWrap) {
@@ -68,10 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         gsap.set(horizTrack, { clearProps: "x,transform" });
 
-        const getScrollDist = () => {
-          const extraPadding = window.innerWidth <= 960 ? 24 : 0;
-          return Math.max(0, horizTrack.scrollWidth - window.innerWidth + extraPadding);
-        };
+        const getScrollDist = () => Math.max(0, horizTrack.scrollWidth - window.innerWidth);
 
         horizTween = gsap.to(horizTrack, {
           x: () => -getScrollDist(),

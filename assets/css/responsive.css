@@ -29,6 +29,48 @@
 }
 
 @media (max-width: 768px) {
+  /* Remove expensive fixed backdrop-blur on mobile GPUs for smooth scroll & typing */
+  .navbar,
+  .navbar.scrolled,
+  .illustrative-badge {
+    backdrop-filter: none;
+  }
+  .navbar {
+    background-color: rgba(21, 30, 43, 0.96);
+  }
+  .navbar.scrolled {
+    background-color: rgba(21, 30, 43, 0.98);
+  }
+  /* Pause continuous hero scale animation on mobile */
+  .hero-slide.active img {
+    animation: none;
+  }
+  /* Lightweight reveal animation on mobile */
+  .reveal-up,
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .reveal-up.is-visible,
+  .stagger-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Native smooth horizontal scrolling for interior preview gallery on mobile */
+  .horizontal-gallery-wrap {
+    min-height: auto;
+    padding: 56px 0;
+  }
+  .horizontal-gallery-scroller {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .horizontal-gallery-scroller::-webkit-scrollbar {
+    display: none;
+  }
   .section {
     padding: 64px 0;
   }

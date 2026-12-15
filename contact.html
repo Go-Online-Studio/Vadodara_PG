@@ -11,12 +11,12 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Vadodara_PG" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="./site.webmanifest" />
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -81,8 +81,8 @@
           <h2 style="font-size:1.8rem; margin-bottom:10px;">Send an Enquiry</h2>
           <p class="text-muted" style="font-size:0.9rem; margin-bottom:20px;">Submitting an enquiry is not a confirmed reservation.</p>
           <form id="contact-page-form">
-            <div class="form-group"><label class="form-label" for="cp-name">Full Name *</label><input id="cp-name" type="text" class="form-control" required></div>
-            <div class="form-group"><label class="form-label" for="cp-phone">Mobile Number *</label><input id="cp-phone" type="tel" class="form-control" required></div>
+            <div class="form-group"><label class="form-label" for="cp-name">Full Name *</label><input id="cp-name" type="text" class="form-control" autocomplete="name" required></div>
+            <div class="form-group"><label class="form-label" for="cp-phone">Mobile Number *</label><input id="cp-phone" type="tel" class="form-control" autocomplete="tel" inputmode="numeric" maxlength="15" required></div>
             <div class="form-group">
               <label class="form-label" for="cp-pref">Accommodation Preference</label>
               <select id="cp-pref" class="form-control"><option value="Boys">Boys PG</option><option value="Girls">Girls PG</option></select>
@@ -139,12 +139,14 @@
     </div>
     <button type="button" class="floating-toggle" aria-label="Contact options" aria-expanded="false"><i data-lucide="message-square" width="24" height="24"></i></button>
   </div>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
   <script>
+    let cpSubmitting = false;
     document.getElementById("contact-page-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (cpSubmitting) return;
       const form = e.target;
       const name = document.getElementById("cp-name").value.trim();
       const phone = document.getElementById("cp-phone").value.trim().replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
@@ -159,6 +161,9 @@
         }
         return;
       }
+
+      cpSubmitting = true;
+      setTimeout(() => { cpSubmitting = false; }, 1000);
 
       const scriptUrl = window.GOTRI_CONFIG?.enquiryScriptUrl;
       if (scriptUrl) {

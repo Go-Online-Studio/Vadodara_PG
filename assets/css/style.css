@@ -62,6 +62,8 @@ a {
   color: inherit;
   text-decoration: none;
   transition: color var(--transition);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -69,6 +71,8 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ul, ol {
@@ -153,13 +157,20 @@ h1, h2, h3, h4, .font-heading {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 28px;
+  min-height: 44px;
+  padding: 12px 28px;
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.92rem;
   letter-spacing: 0.02em;
-  transition: transform var(--transition), background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform 0.15s ease, background-color var(--transition), color var(--transition), box-shadow var(--transition), border-color var(--transition);
   white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -167,21 +178,9 @@ h1, h2, h3, h4, .font-heading {
   color: var(--navy);
 }
 
-.btn-primary:hover {
-  background-color: var(--gold-light);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(196, 154, 118, 0.35);
-}
-
 .btn-navy {
   background-color: var(--navy);
   color: var(--ivory);
-}
-
-.btn-navy:hover {
-  background-color: var(--navy-light);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
 }
 
 .btn-outline {
@@ -190,20 +189,31 @@ h1, h2, h3, h4, .font-heading {
   background: transparent;
 }
 
-.btn-outline:hover {
-  background-color: var(--gold);
-  color: var(--navy);
-}
-
 .btn-outline-dark {
   border: 1px solid var(--navy);
   color: var(--navy);
   background: transparent;
 }
 
-.btn-outline-dark:hover {
-  background-color: var(--navy);
-  color: var(--ivory);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(196, 154, 118, 0.35);
+  }
+  .btn-navy:hover {
+    background-color: var(--navy-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-outline:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+  }
+  .btn-outline-dark:hover {
+    background-color: var(--navy);
+    color: var(--ivory);
+  }
 }
 
 /* Scroll Progress Bar */
@@ -215,6 +225,7 @@ h1, h2, h3, h4, .font-heading {
   height: 3px;
   background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
   z-index: 9999;
+  pointer-events: none;
   transition: width 0.08s linear;
 }
 
@@ -358,8 +369,8 @@ header .brand-logo svg path[stroke="#F7F4ED"],
 }
 
 .nav-call-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border-gold);
   color: var(--gold);
@@ -369,9 +380,11 @@ header .brand-logo svg path[stroke="#F7F4ED"],
   transition: background-color var(--transition), color var(--transition);
 }
 
-.nav-call-btn:hover {
-  background-color: var(--gold);
-  color: var(--navy);
+@media (hover: hover) {
+  .nav-call-btn:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+  }
 }
 
 .hamburger {
@@ -379,9 +392,9 @@ header .brand-logo svg path[stroke="#F7F4ED"],
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  width: 42px;
-  height: 42px;
-  padding: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
 }
 
 .hamburger span {
@@ -487,10 +500,12 @@ header .brand-logo svg path[stroke="#F7F4ED"],
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-gold);
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-gold);
+  }
 }
 
 .grid-2 {
@@ -560,22 +575,24 @@ header .brand-logo svg path[stroke="#F7F4ED"],
 
 .modal-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 38px;
-  height: 38px;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(21, 30, 43, 0.08);
   color: var(--navy);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
 }
 
-.modal-close:hover {
-  background: var(--navy);
-  color: var(--ivory);
+@media (hover: hover) {
+  .modal-close:hover {
+    background: var(--navy);
+    color: var(--ivory);
+  }
 }
 
 /* Forms */
@@ -772,6 +789,7 @@ header .brand-logo svg path[stroke="#F7F4ED"],
   color: transparent;
   -webkit-text-stroke: 1px rgba(196, 154, 118, 0.25);
   user-select: none;
+  pointer-events: none;
   letter-spacing: 0.06em;
 }
 

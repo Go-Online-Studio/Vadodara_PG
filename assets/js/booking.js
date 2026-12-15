@@ -107,9 +107,23 @@ document.addEventListener("DOMContentLoaded", () => {
   if (form && form.dataset.bound !== "true") {
     form.dataset.bound = "true";
 
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "Prepare Enquiry";
     let isSubmitting = false;
 
-    form.addEventListener("submit", (e) => {
+    const setSubmitLoading = (loading) => {
+      isSubmitting = loading;
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      if (loading) {
+        submitBtn.innerHTML =
+          '<span class="btn-spinner" aria-hidden="true"></span>Preparing Enquiry...';
+      } else {
+        submitBtn.textContent = originalBtnText;
+      }
+    };
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isSubmitting) return;
 
@@ -173,25 +187,33 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       const scriptUrl = cfg.enquiryScriptUrl || DEFAULT_SCRIPT_URL;
 
-      // Prevent accidental double-tap re-submissions while keeping UI instant
-      isSubmitting = true;
-      setTimeout(() => {
-        isSubmitting = false;
-      }, 600);
+      setSubmitLoading(true);
 
-      // Dispatch Google Apps Script POST in the background with keepalive: true
-      // so mobile users never get stuck waiting on a slow redirect/spinner.
+      // Send one asynchronous POST in no-cors mode with a 3s timeout cap so
+      // slow mobile connections never freeze the UI; opaque no-cors responses
+      // cannot confirm server persistence, so we proceed to WhatsApp either way.
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 3000) : null;
+      let requestHadError = false;
+
       try {
-        fetch(scriptUrl, {
+        await fetch(scriptUrl, {
           method: "POST",
           mode: "no-cors",
           keepalive: true,
+          signal: controller ? controller.signal : undefined,
           body: payload
-        }).catch((err) => {
-          console.warn("Enquiry backend submission encountered a network error:", err);
         });
       } catch (err) {
-        console.warn("Enquiry backend submission failed:", err);
+        requestHadError = true;
+        console.warn("Enquiry backend submission timed out or failed:", err);
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        setSubmitLoading(false);
+      }
+
+      if (requestHadError && typeof window.showToast === "function") {
+        window.showToast("Please tap Send via WhatsApp below to complete your enquiry.");
       }
 
       // Prepare WhatsApp enquiry link and show the Enquiry Ready screen immediately
