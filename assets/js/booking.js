@@ -17,6 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const DEFAULT_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbwy5LmmZ6_wizvASV5I-cs-MTM-RNjBMPf5Gs0Gm5lF0xMKQFpu7Ynr1L8HoMoS1DHA4w/exec";
 
+  const DEFAULT_LOCAL_BACKEND_URL = "http://localhost:3000/api/enquiries";
+
+  const isLocalDevelopment = () =>
+    ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
   const DEFAULT_SUPABASE = {
     url: "https://lecwnpczslsxgdmrbxlm.supabase.co",
     publishableKey: "sb_publishable_9NARlWpdMVl-lvyXpr6E1w_XRPfdGY8",
@@ -195,6 +200,41 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
+    const submitToExpressBackend = async (record) => {
+      const cfg = window.GOTRI_CONFIG || {};
+      const apiUrl = cfg.localBackendEnquiryUrl || DEFAULT_LOCAL_BACKEND_URL;
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          signal: controller ? controller.signal : undefined,
+          body: JSON.stringify(record)
+        });
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = null;
+        }
+
+        if (!res.ok || !data || data.success !== true) {
+          const errMsg = (data && data.message) || `Backend API error (${res.status})`;
+          return { ok: false, error: new Error(errMsg) };
+        }
+        return { ok: true, error: null };
+      } catch (err) {
+        return { ok: false, error: err };
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+      }
+    };
+
     const submitToSupabase = async (record) => {
       const client = getSupabaseClient();
       if (!client) {
@@ -299,10 +339,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       setSubmitLoading(true);
 
-      // Dispatch Google Sheets and Supabase independently so either failure never blocks the other
-      const [sheetsResult, supabaseResult] = await Promise.all([
+      // Prevent duplicate database inserts:
+      // - On localhost / 127.0.0.1, save through the Node.js + Express backend API.
+      // - On production GitHub Pages, keep the existing direct Supabase SDK call.
+      // Google Sheets runs independently in both environments.
+      const dbSubmitPromise = isLocalDevelopment()
+        ? submitToExpressBackend(supabaseRecord)
+        : submitToSupabase(supabaseRecord);
+
+      const [sheetsResult, dbResult] = await Promise.all([
         submitToGoogleSheets(scriptUrl, sheetsPayload),
-        submitToSupabase(supabaseRecord)
+        dbSubmitPromise
       ]);
 
       setSubmitLoading(false);
@@ -310,14 +357,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sheetsResult.error) {
         console.warn("Google Sheets submission failed or timed out:", sheetsResult.error);
       }
-      if (!supabaseResult.ok) {
-        console.warn("Supabase enquiry insert failed:", supabaseResult.error);
+      if (!dbResult.ok) {
+        console.warn("Database enquiry save failed:", dbResult.error);
       }
 
-      // Update status note truthfully: only confirm Supabase if API returned no error;
+      // Update status note truthfully: only confirm database storage if API returned success;
       // never claim Google Sheets confirmation based on an opaque no-cors response.
       if (successNote) {
-        if (supabaseResult.ok) {
+        if (dbResult.ok) {
           successNote.textContent =
             "Your enquiry details have been saved. Send your enquiry via WhatsApp or call us at +91 81558 87965.";
         } else {
@@ -326,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      if (!supabaseResult.ok) {
+      if (!dbResult.ok) {
         notify("Could not save directly right now — please tap Send via WhatsApp to complete.");
       }
 

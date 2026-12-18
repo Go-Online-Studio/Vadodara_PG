@@ -188,32 +188,51 @@
         }
       }
 
-      const sbCfg = window.GOTRI_CONFIG?.supabase;
-      if (sbCfg && window.supabase && typeof window.supabase.createClient === "function") {
+      const dbRecord = {
+        full_name: name.slice(0, 120),
+        mobile: phone,
+        email: null,
+        accommodation: pref,
+        occupation: null,
+        room_type: null,
+        move_in_date: null,
+        visit_date: null,
+        requirements: msg ? msg.slice(0, 1000) : null
+      };
+
+      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      if (isLocal) {
+        const localApiUrl = window.GOTRI_CONFIG?.localBackendEnquiryUrl || "http://localhost:3000/api/enquiries";
         try {
-          const baseUrl = String(sbCfg.url).replace(/\/rest\/v1\/?$/, "");
-          const sbClient = window.supabase.createClient(baseUrl, sbCfg.publishableKey, {
-            db: { schema: sbCfg.schema || "public" },
-            auth: { persistSession: false, autoRefreshToken: false }
+          fetch(localApiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            keepalive: true,
+            body: JSON.stringify(dbRecord)
+          }).catch((err) => {
+            console.warn("Contact enquiry Express backend insert failed:", err);
           });
-          sbClient
-            .from(sbCfg.table || "enquiries")
-            .insert([{
-              full_name: name.slice(0, 120),
-              mobile: phone,
-              email: null,
-              accommodation: pref,
-              occupation: null,
-              room_type: null,
-              move_in_date: null,
-              visit_date: null,
-              requirements: msg ? msg.slice(0, 1000) : null
-            }])
-            .then(({ error }) => {
-              if (error) console.warn("Contact enquiry Supabase insert failed:", error);
-            });
         } catch (err) {
-          console.warn("Contact enquiry Supabase insert failed:", err);
+          console.warn("Contact enquiry Express backend insert failed:", err);
+        }
+      } else {
+        const sbCfg = window.GOTRI_CONFIG?.supabase;
+        if (sbCfg && window.supabase && typeof window.supabase.createClient === "function") {
+          try {
+            const baseUrl = String(sbCfg.url).replace(/\/rest\/v1\/?$/, "");
+            const sbClient = window.supabase.createClient(baseUrl, sbCfg.publishableKey, {
+              db: { schema: sbCfg.schema || "public" },
+              auth: { persistSession: false, autoRefreshToken: false }
+            });
+            sbClient
+              .from(sbCfg.table || "enquiries")
+              .insert([dbRecord])
+              .then(({ error }) => {
+                if (error) console.warn("Contact enquiry Supabase insert failed:", error);
+              });
+          } catch (err) {
+            console.warn("Contact enquiry Supabase insert failed:", err);
+          }
         }
       }
 

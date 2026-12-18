@@ -15,6 +15,8 @@ const GOTRI_CONFIG = {
   whatsappBaseUrl: "https://wa.me/918155887965",
   // Google Apps Script Web App endpoint for storing Visit / Enquiry submissions in Google Sheets
   enquiryScriptUrl: "https://script.google.com/macros/s/AKfycbwy5LmmZ6_wizvASV5I-cs-MTM-RNjBMPf5Gs0Gm5lF0xMKQFpu7Ynr1L8HoMoS1DHA4w/exec",
+  // Local Node.js + Express backend API endpoint (used automatically on localhost / 127.0.0.1)
+  localBackendEnquiryUrl: "http://localhost:3000/api/enquiries",
   // Supabase public configuration (publishable key only — RLS enforced on server)
   supabase: {
     url: "https://lecwnpczslsxgdmrbxlm.supabase.co",
