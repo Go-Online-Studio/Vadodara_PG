@@ -140,6 +140,7 @@
     <button type="button" class="floating-toggle" aria-label="Contact options" aria-expanded="false"><i data-lucide="message-square" width="24" height="24"></i></button>
   </div>
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script>
@@ -180,10 +181,39 @@
         });
         try {
           fetch(scriptUrl, { method: "POST", mode: "no-cors", keepalive: true, body: payload }).catch((err) => {
-            console.warn("Contact enquiry backend submission failed:", err);
+            console.warn("Contact enquiry Google Sheets submission failed:", err);
           });
         } catch (err) {
-          console.warn("Contact enquiry backend submission failed:", err);
+          console.warn("Contact enquiry Google Sheets submission failed:", err);
+        }
+      }
+
+      const sbCfg = window.GOTRI_CONFIG?.supabase;
+      if (sbCfg && window.supabase && typeof window.supabase.createClient === "function") {
+        try {
+          const baseUrl = String(sbCfg.url).replace(/\/rest\/v1\/?$/, "");
+          const sbClient = window.supabase.createClient(baseUrl, sbCfg.publishableKey, {
+            db: { schema: sbCfg.schema || "public" },
+            auth: { persistSession: false, autoRefreshToken: false }
+          });
+          sbClient
+            .from(sbCfg.table || "enquiries")
+            .insert([{
+              full_name: name.slice(0, 120),
+              mobile: phone,
+              email: null,
+              accommodation: pref,
+              occupation: null,
+              room_type: null,
+              move_in_date: null,
+              visit_date: null,
+              requirements: msg ? msg.slice(0, 1000) : null
+            }])
+            .then(({ error }) => {
+              if (error) console.warn("Contact enquiry Supabase insert failed:", error);
+            });
+        } catch (err) {
+          console.warn("Contact enquiry Supabase insert failed:", err);
         }
       }
 

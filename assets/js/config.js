@@ -15,6 +15,13 @@ const GOTRI_CONFIG = {
   whatsappBaseUrl: "https://wa.me/918155887965",
   // Google Apps Script Web App endpoint for storing Visit / Enquiry submissions in Google Sheets
   enquiryScriptUrl: "https://script.google.com/macros/s/AKfycbwy5LmmZ6_wizvASV5I-cs-MTM-RNjBMPf5Gs0Gm5lF0xMKQFpu7Ynr1L8HoMoS1DHA4w/exec",
+  // Supabase public configuration (publishable key only — RLS enforced on server)
+  supabase: {
+    url: "https://lecwnpczslsxgdmrbxlm.supabase.co",
+    publishableKey: "sb_publishable_9NARlWpdMVl-lvyXpr6E1w_XRPfdGY8",
+    table: "enquiries",
+    schema: "public"
+  },
   address: {
     line1: "B-60, Mangalam Society, Rajesh Tower Road",
     line2: "Behind GMERS Hospital, Gotri",
